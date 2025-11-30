@@ -1,0 +1,208 @@
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    /* Бургер-иконка становится видимой */
+    .burger {
+        display: flex;
+    }
+
+    /* Меню скрывается и становится выпадающим */
+    .nav-menu {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: #2c3e50;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        z-index: 999;
+    }
+
+    .nav-menu.active {
+        display: flex;
+        animation: slideIn 0.3s ease;
+    }
+
+    .nav-menu li {
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeInUp 0.5s ease forwards;
+    }
+
+    .nav-menu li:nth-child(1) { animation-delay: 0.1s; }
+    .nav-menu li:nth-child(2) { animation-delay: 0.2s; }
+    .nav-menu li:nth-child(3) { animation-delay: 0.3s; }
+    .nav-menu li:nth-child(4) { animation-delay: 0.4s; }
+
+    .nav-menu a {
+        font-size: 1.2rem;
+        padding: 1rem 2rem;
+        display: block;
+        width: 200px;
+        text-align: center;
+        border: 2px solid transparent;
+    }
+
+    .nav-menu a:hover {
+        border-color: #3498db;
+        background: transparent;
+    }
+
+    /* Анимация бургер-иконки в крестик */
+    .burger.active .burger-line:nth-child(1) {
+        transform: rotate(45deg) translate(6px, 6px);
+    }
+
+    .burger.active .burger-line:nth-child(2) {
+        opacity: 0;
+    }
+
+    .burger.active .burger-line:nth-child(3) {
+        transform: rotate(-45deg) translate(6px, -6px);
+    }
+
+    /* Основной контент */
+    main {
+        margin-top: 70px;
+        padding: 1rem 0;
+    }
+
+    .content-section {
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .content-item {
+        padding: 1.2rem;
+    }
+}
+
+/* Анимации */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Маленькие мобильные устройства */
+@media (max-width: 480px) {
+    .logo {
+        font-size: 1.3rem;
+    }
+
+    .content-section {
+        padding: 1rem;
+    }
+
+    .content-section h1 {
+        font-size: 1.5rem;
+    }
+
+    .nav-menu a {
+        font-size: 1.1rem;
+        width: 180px;
+    }
+}
+
+/* Планшеты */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .container {
+        padding: 0 30px;
+    }
+   
+    .nav-menu {
+        gap: 1.5rem;
+    }
+   
+    .nav-menu a {
+        font-size: 0.95rem;
+        padding: 0.4rem 0.8rem;
+    }
+/* Блокировка прокрутки при открытом меню */
+body.menu-open {
+    overflow: hidden;
+}
+
+/* Стили для активного меню */
+.nav-menu.active {
+    display: flex !important;
+    animation: slideIn 0.3s ease forwards;
+}
+
+/* Анимация бургер-иконки в крестик */
+.burger.active .burger-line:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+    background: #fff;
+}
+
+.burger.active .burger-line:nth-child(2) {
+    opacity: 0;
+}
+
+.burger.active .burger-line:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+    background: #fff;
+}
+
+/* Убедитесь, что меню скрыто по умолчанию на мобильных */
+@media (max-width: 768px) {
+    .nav-menu {
+        display: none !important;
+    }
+   
+    .nav-menu.active {
+        display: flex !important;
+    }
+}
+
+/* Анимации */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+}
